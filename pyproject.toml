@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-reliability-lab"
+version = "0.1.0"
+description = "Reproducible agent task, tool-use, and reliability evaluation"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+arl = "agent_reliability_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
