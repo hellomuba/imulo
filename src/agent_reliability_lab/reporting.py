@@ -27,7 +27,7 @@ def render_html(reports: list[dict]) -> str:
             f'<tbody>{rows}</tbody></table></div></section>'
         )
     return """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport"
-content="width=device-width, initial-scale=1"><title>Agent Reliability Lab | Evaluation report</title>
+content="width=device-width, initial-scale=1"><title>Imulo | Evaluation report</title>
 <style>
 :root{font-family:system-ui,sans-serif;color:#152432;background:#f4f6f8}
 body{max-width:1100px;margin:auto;padding:40px 20px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:0}
@@ -36,4 +36,4 @@ h2{text-transform:capitalize;margin:0 0 18px}.metrics{display:grid;grid-template
 .metrics div{background:#f0f4f6;border-radius:8px;padding:14px;display:grid;gap:7px}.metrics strong{font-size:26px}
 small{color:#506374}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e3e8ed;white-space:nowrap}
 th{color:#506374}.pass{color:#12603d;font-weight:700}.fail{color:#b02e30;font-weight:700}
-</style></head><body><header><h1>Agent Reliability Lab</h1><p>Deterministic synthetic workspace benchmark. No live model evaluation, cloud execution or production data. Token and cost metrics are not measured.</p></header>""" + "".join(sections) + "</body></html>"
+</style></head><body><header><h1>Imulo</h1><p>Deterministic synthetic workspace benchmark. No live model evaluation, cloud execution or production data. Token and cost metrics are not measured.</p></header>""" + "".join(sections) + "</body></html>"

@@ -1,3 +1,3 @@
-"""Agent Reliability Lab: independently reproducible synthetic benchmarks."""
+"""Imulo: evidence-based agent reliability engineering."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

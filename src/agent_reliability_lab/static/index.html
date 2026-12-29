@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1e">
+  <title>Imulo | Reliability workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a href="/" class="brand" aria-label="Imulo home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>imulo<span class="brand-dot">.</span></span></a>
+    <div class="workspace"><span class="workspace-icon">I</span><div><strong>Reliability lab</strong><small>Local workspace</small></div></div>
+    <nav aria-label="Workspace">
+      <a class="nav-link active" href="#overview"><span aria-hidden="true">◫</span> Overview</a>
+      <a class="nav-link" href="#runs"><span aria-hidden="true">≡</span> Evaluations</a>
+      <a class="nav-link" href="#episodes"><span aria-hidden="true">⌗</span> Task traces</a>
+      <a class="nav-link" href="/docs" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> API reference</a>
+    </nav>
+    <div class="side-bottom"><span class="connection"><i></i><span id="service-status">Connecting</span></span><small>Local synthetic environment<br>Imulo · <span id="version">0.2</span></small></div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> Reliability lab</div><div class="top-version"><span class="dot"></span> Local evaluation</div></header>
+    <div class="page">
+      <section id="overview" class="hero">
+        <div><p class="eyebrow">AGENT RELIABILITY</p><h1>Evaluation workspace</h1><p>Measure task completion, safety boundaries and recoverability.</p></div>
+        <button id="new-run" class="primary">＋ New evaluation</button>
+      </section>
+      <section class="context-bar"><div><span class="context-label">Selected run</span><strong id="run-label">No evaluation selected</strong></div><div><span class="context-label">Suite</span><strong id="suite">workspace-v1</strong></div><div><span class="context-label">Quality gate</span><strong id="gate" class="neutral">Not evaluated</strong></div><a id="export" class="secondary disabled" aria-disabled="true" tabindex="-1">↓ Export JSON</a></section>
+      <div class="metrics" aria-label="Evaluation metrics">
+        <article class="metric"><span>Task success</span><strong id="success-rate">—</strong><small id="passed-count">Awaiting evaluation</small></article>
+        <article class="metric"><span>Unexpected actions</span><strong id="unexpected">—</strong><small>Outside task scope</small></article>
+        <article class="metric"><span>State failures</span><strong id="state-failures">—</strong><small id="unverified">Mutation invariants</small></article>
+        <article class="metric"><span>Mean wall time</span><strong id="wall">—</strong><small>Worker startup included</small></article>
+      </div>
+      <div class="overview-grid">
+        <section class="panel"><div class="panel-head"><div><h2>Performance by category</h2><p>Passed tasks / total tasks</p></div><span class="legend"><i></i> Passed</span></div><div id="categories" class="categories"><p class="empty">Run an evaluation to measure performance.</p></div></section>
+        <section class="panel"><div class="panel-head"><div><h2>Quality gate</h2><p>Threshold and regression evidence</p></div></div><div id="gate-detail" class="gate-detail"><p class="empty">No quality gate has been evaluated.</p></div></section>
+      </div>
+      <section id="runs" class="panel table-panel"><div class="panel-head"><div><h2>Evaluation history</h2><p>Immutable reports stored locally</p></div><button id="refresh" class="secondary">↻ Refresh</button></div>
+        <div class="table-scroll"><table><thead><tr><th>Run</th><th>Adapter</th><th>Success</th><th>Quality gate</th><th>Created</th></tr></thead><tbody id="run-rows"><tr><td colspan="5" class="empty">No saved evaluations.</td></tr></tbody></table></div><div class="pager"><span id="page-label"></span><button id="previous" class="secondary" disabled>Previous</button><button id="next" class="secondary" disabled>Next</button></div>
+      </section>
+      <section id="episodes" class="panel table-panel"><div class="panel-head"><div><h2>Task traces</h2><p>Select a task to inspect tool calls and grading evidence.</p></div><label class="filter-label">Result <select id="task-filter"><option value="all">All tasks</option><option value="passed">Passed</option><option value="failed">Failed</option></select></label></div>
+        <div class="table-scroll"><table><thead><tr><th>Task</th><th>Category</th><th>Result</th><th>Expected</th><th>Observed</th><th>Calls</th><th>Termination</th></tr></thead><tbody id="task-rows"><tr><td colspan="7" class="empty">Select or run an evaluation.</td></tr></tbody></table></div>
+        <div id="trace-detail" class="trace-detail" hidden></div>
+      </section>
+      <footer>Imulo · Intelligence in action <span>Deterministic adapters, fictional tasks. No live model calls.</span></footer>
+    </div>
+  </main>
+  <dialog id="run-dialog"><form id="run-form"><div class="dialog-head"><div><h2>New evaluation</h2><p>Choose a deterministic adapter and optional baseline.</p></div><button type="button" id="close-dialog" class="icon-button" aria-label="Close">×</button></div>
+    <label>Adapter<select id="adapter"><option value="reference">Reference policy</option><option value="naive">Naive negative control</option></select></label>
+    <label>Compare against<select id="baseline"><option value="">No baseline</option></select></label>
+    <label>Minimum task success (%)<input id="threshold" type="number" min="0" max="100" step="1" value="100" required></label>
+    <div class="callout">Each task runs in a fresh worker with a two-second deadline. The gate rejects unexpected actions, state violations and regressions.</div>
+    <div class="form-actions"><button type="submit" id="submit-run" class="primary">Run evaluation</button></div>
+  </form></dialog>
+  <div id="notification" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

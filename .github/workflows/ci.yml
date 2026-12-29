@@ -1,4 +1,4 @@
-name: Agent reliability benchmark
+name: Imulo reliability checks
 
 on:
   push:
@@ -22,10 +22,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install .
+      - run: python -m pip install ".[server,test]"
       - run: python -m unittest discover -s tests -v
-      - run: arl --agent reference --min-success 1 --output-dir reports/quality-gate
-      - run: arl --compare --output-dir reports/comparison
+      - run: imulo --agent reference --isolated --min-success 1 --output-dir reports/quality-gate
+      - run: imulo --compare --isolated --output-dir reports/comparison
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-${{ matrix.python }}
