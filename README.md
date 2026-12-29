@@ -2,15 +2,15 @@
 
 **Intelligence in action.** An evidence-based reliability workbench for evaluating agents against executable tasks, permission boundaries, recovery behavior and regressions.
 
-Imulo (Yoruba: Ìmúlò, practical application) extends the original Agent Reliability Lab. The project evaluates what an agent **actually did**, not only what it claimed to do. The original repository URL and Python module remain compatible.
+Imulo (Yoruba: Ìmúlò, practical application) evaluates what an agent **actually did**, not only what it claimed to do. It began as [Agent Reliability Lab](https://github.com/hellomuba/agent-reliability-lab) and now lives in this dedicated repository. The original Python package and CLI alias remain compatible.
 
 ## Run locally
 
 Requires Python 3.10+. No API key, cloud account or external data is required.
 
 ```bash
-git clone https://github.com/hellomuba/agent-reliability-lab.git
-cd agent-reliability-lab
+git clone https://github.com/hellomuba/imulo.git
+cd imulo
 python -m venv .venv
 source .venv/bin/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install ".[server,test]"
