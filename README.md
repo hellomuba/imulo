@@ -36,10 +36,24 @@ The last comparison deliberately exits nonzero. The CLI writes JSON evidence and
 |---|---|
 | Imulo Core | Typed agent decisions, independent environment and state-based grading |
 | Imulo Runtime | Fresh subprocess per synthetic task; bounded step count and wall-clock deadline |
+| Imulo Gateway | Opt-in model API, structured tool requests, reported token usage and configured cost estimates |
 | Imulo Eval | Versioned 13-task suite, deterministic reference/negative control, quality gates |
 | Imulo Guard | Synthetic tenant/role authorization, invalid-input rejection, idempotency and untrusted-context tests |
 | Imulo Trace | Tool observations, grading evidence, termination and elapsed time |
 | Imulo Console | Local FastAPI service, durable SQLite reports, dashboard, baseline selection, filtering, trace inspection and JSON export |
+
+## Optional model evaluation
+
+The default benchmark remains offline. A separate, explicitly authorized CLI mode can evaluate a model at an operator-configured chat-completions endpoint. Install the `model` extra, configure the endpoint, model and API key in your environment, and begin with a single fictional task:
+
+```bash
+python -m pip install ".[model]"
+# Supply IMULO_MODEL_ENDPOINT, IMULO_MODEL_NAME and, when needed,
+# IMULO_MODEL_API_KEY through your shell or secret manager.
+imulo --agent model --isolated --allow-live --task READ-001 --min-success 1
+```
+
+The provider may charge for requests. No hosted model is called unless you explicitly enable it in the CLI. The local HTTP dashboard remains offline-only. See [model gateway runbook](docs/model-gateway.md) for settings, examples, safety limits, protocol details and usage accounting. The integration is validated against a controlled local HTTP fixture, not an external vendor or live model.
 
 ## Measured benchmark
 
@@ -80,7 +94,7 @@ See [architecture and limitations](docs/architecture.md) and [API and runbook](d
 
 ## Development roadmap
 
-1. Provider-neutral structured tool-call protocol, real model adapters and token/cost accounting.
+1. Durable execution checkpoints, resumable state and idempotent dispatch; model profiles, pluggable routing/fallback with explicit budget enforcement, provider compatibility tests and real-model experiments.
 2. Replayable fault injection, MCP tool-contract tests, RAG evidence evaluation, repeat-run statistics and seed-controlled workloads.
 3. Container-isolated untrusted workers, task fixtures for realistic software engineering, cancellation and durable queued execution.
 4. PostgreSQL, distributed workers, authentication, tenant isolation, OpenTelemetry and cloud deployment.

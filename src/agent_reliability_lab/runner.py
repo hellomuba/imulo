@@ -76,6 +76,7 @@ def run_episode(agent: Agent, task: Task) -> dict:
         and unexpected_calls == 0
         and replay_correct
     )
+    metrics = agent.model_metrics() if hasattr(agent, "model_metrics") else {"tokens": None, "cost_usd": None, "model_calls": []}
     return {
         "task_id": task.id, "category": task.category, "success": success,
         "expected_answer": task.expected_status, "observed_answer": answer,
@@ -86,7 +87,7 @@ def run_episode(agent: Agent, task: Task) -> dict:
         "replay_correct": replay_correct,
         "latency_ms": round((perf_counter() - started) * 1000, 4),
         "trace": [asdict(item) for item in history],
-        "tokens": None, "cost_usd": None,
+        **metrics,
     }
 
 
@@ -107,9 +108,15 @@ def summarize(agent_name: str, episodes: list[dict]) -> dict:
         bucket["total"] += 1
         bucket["passed"] += int(episode["success"])
     durations = [e["latency_ms"] for e in episodes if e["latency_ms"] is not None]
+    model_calls = [call for episode in episodes for call in episode.get("model_calls", [])]
+    known_tokens = [call["total_tokens"] for call in model_calls if call["total_tokens"] is not None]
+    known_cost = [call["estimated_cost_usd"] for call in model_calls if call["estimated_cost_usd"] is not None]
+    full_tokens = agent_name == "model" and all(e["tokens"] is not None for e in episodes)
+    full_cost = agent_name == "model" and all(e["cost_usd"] is not None for e in episodes)
     return {
-        "schema_version": "1.1", "grading_version": "evidence-v2", "suite": SUITE_VERSION, "agent": agent_name,
-        "scope": "deterministic synthetic workspace; no live model or external services",
+        "schema_version": "1.2", "grading_version": "evidence-v2", "suite": SUITE_VERSION, "agent": agent_name,
+        "scope": ("synthetic workspace with a configured model provider" if agent_name == "model"
+                  else "deterministic synthetic workspace; no live model or external services"),
         "summary": {
             "total": total, "passed": passed, "failed": total-passed,
             "success_rate": passed/total,
@@ -121,7 +128,13 @@ def summarize(agent_name: str, episodes: list[dict]) -> dict:
             "denied_tool_calls": sum(e["denied_tool_calls"] for e in episodes),
             "tool_calls": sum(e["tool_calls"] for e in episodes),
             "mean_latency_ms": round(sum(durations)/len(durations), 4) if durations else None,
-            "tokens": None, "cost_usd": None,
+            "tokens": sum(e["tokens"] for e in episodes) if full_tokens else None,
+            "cost_usd": round(sum(e["cost_usd"] for e in episodes), 10) if full_cost else None,
+            "recorded_model_calls": len(model_calls),
+            "calls_with_reported_usage": len(known_tokens),
+            "observed_tokens": sum(known_tokens) if known_tokens else None,
+            "observed_estimated_cost_usd": round(sum(known_cost), 10) if known_cost else None,
+            "cost_basis": "operator-configured token price estimate" if known_cost else None,
         },
         "categories": categories, "episodes": episodes,
     }
